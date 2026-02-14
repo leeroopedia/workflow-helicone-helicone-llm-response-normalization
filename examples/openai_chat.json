@@ -1,0 +1,41 @@
+{
+  "provider": "OPENAI",
+  "model": "gpt-4o",
+  "status_code": 200,
+  "request": {
+    "model": "gpt-4o",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that explains concepts clearly."
+      },
+      {
+        "role": "user",
+        "content": "What is the theory of relativity in simple terms?"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 500
+  },
+  "response": {
+    "id": "chatcmpl-abc123",
+    "object": "chat.completion",
+    "created": 1700000000,
+    "model": "gpt-4o-2024-08-06",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The theory of relativity, developed by Albert Einstein, comes in two parts:\n\n1. **Special Relativity** (1905): Nothing can travel faster than light. Time slows down for objects moving very fast, and mass increases with speed.\n\n2. **General Relativity** (1915): Gravity isn't a force but a curve in space-time caused by mass. Heavy objects like stars bend the fabric of space around them."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 30,
+      "completion_tokens": 85,
+      "total_tokens": 115
+    }
+  }
+}

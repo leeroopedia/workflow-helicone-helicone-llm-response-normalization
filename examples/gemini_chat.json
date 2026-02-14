@@ -1,0 +1,49 @@
+{
+  "provider": "GOOGLE",
+  "model": "gemini-1.5-pro",
+  "status_code": 200,
+  "request": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Explain quantum computing in one paragraph."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.5,
+      "maxOutputTokens": 300
+    },
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are a science educator."
+        }
+      ]
+    }
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally different ways than classical computers. While classical computers use bits that are either 0 or 1, quantum computers use qubits that can exist in a superposition of both states simultaneously. This, combined with quantum entanglement and interference, allows quantum computers to explore many possible solutions at once, making them potentially powerful for specific problems like cryptography, drug discovery, and optimization."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP"
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 15,
+      "candidatesTokenCount": 75,
+      "totalTokenCount": 90
+    },
+    "modelVersion": "gemini-1.5-pro-002"
+  }
+}

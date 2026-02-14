@@ -1,0 +1,61 @@
+# Provider configuration for the LLM Response Normalization system.
+#
+# This file documents the supported providers and their mapper types.
+# The actual detection logic is in src/detection/mapper_type.py.
+
+providers:
+  # OpenAI and OpenAI-compatible providers
+  openai:
+    mapper_type: openai-chat
+    description: OpenAI Chat Completions API
+    compatible_providers:
+      - OPENROUTER
+      - GROQ
+      - TOGETHER
+      - NVIDIA
+      - DEEPSEEK
+      - FIREWORKS
+      - PERPLEXITY
+
+  # Anthropic
+  anthropic:
+    mapper_type: anthropic-chat
+    description: Anthropic Messages API
+    compatible_providers:
+      - AWS  # AWS Bedrock Anthropic
+
+  # Google
+  google:
+    mapper_type: gemini-chat
+    description: Google Gemini generateContent API
+
+  # Special types
+  openai-image:
+    mapper_type: openai-image
+    models: [dall-e-2, dall-e-3, gpt-image-1]
+
+  openai-embedding:
+    mapper_type: openai-embedding
+    models: [text-embedding-ada-002, text-embedding-3-small, text-embedding-3-large]
+
+  openai-moderation:
+    mapper_type: openai-moderation
+    models: [text-moderation-007, text-moderation-latest]
+
+# Supported transform directions for the AI Gateway
+transforms:
+  request:
+    - source: openai
+      target: anthropic
+      description: OpenAI Chat Completions -> Anthropic Messages
+    - source: openai
+      target: google
+      description: OpenAI Chat Completions -> Gemini generateContent
+
+  response:
+    - source: anthropic
+      target: openai
+      description: Anthropic Messages -> OpenAI Chat Completions
+    - source: google
+      target: openai
+      description: Gemini generateContent -> OpenAI Chat Completions
